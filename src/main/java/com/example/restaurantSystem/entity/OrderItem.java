@@ -1,12 +1,12 @@
 package com.example.restaurantSystem.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-
-import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
 public class OrderItem {
@@ -19,15 +19,17 @@ public class OrderItem {
 
     @ManyToOne
     private Dish dish;
-
     @ManyToOne
+
+    
     @JsonBackReference
     private Order order;
-
+    
     // getters & setters
 
     public Long getId() {
         return id;
+
     }
 
     public int getQuantity() {
